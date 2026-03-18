@@ -1,0 +1,27 @@
+from datetime import datetime, timedelta, timezone
+from typing import Any, Union
+from jose import jwt
+from passlib.context import CryptContext
+from app.core.config import settings
+
+# Configuramos el algoritmo de encriptación para contraseñas
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def crear_acceso_token(subject: Union[str, Any]) -> str:
+    """Genera un token JWT firmado."""
+    expira = datetime.now(timezone.utc) + timedelta(
+        minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+
+    to_encode = {"exp": int(expira.timestamp()), "sub": str(subject)}
+    encoded_jwt = jwt.encode(
+                  to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
+    
+    return encoded_jwt
+
+def verificar_pass(plain_password: str, hashed_password: str) -> bool:
+    """Compara contraseña plana con el hash de la DB."""
+    return pwd_context.verify(plain_password, hashed_password)
+
+def get_password_hash(password: str) -> str:
+    """Transforma contraseña plana en un hash seguro."""
+    return pwd_context.hash(password)
