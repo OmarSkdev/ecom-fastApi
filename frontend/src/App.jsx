@@ -15,6 +15,8 @@ import MisPedidos from './components/MisPedidos';
 import FormularioProducto from './components/FormularioProducto';
 import TablaGestionProductos from './components/TablaGestionProductos';
 
+import { Toaster } from 'sonner';
+
 function App() {
   const { usuario, loading, logout } = useAuth();
   const [productos, setProductos] = useState([]); // Estado para productos
@@ -84,6 +86,7 @@ function App() {
           </Routes>
         )}
       </div>
+      <Toaster position='top-right' richColors closeButton />
     </BrowserRouter>  
   );  
 }

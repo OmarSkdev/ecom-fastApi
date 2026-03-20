@@ -21,13 +21,21 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const login = async(email, password) => {
-        // Usamos FormData porque el backend espera OAuth2PasswordRequestForm
-        const formData = new FormData();
+        // 1. Creamos un objeto de tipo URLSearchParams (form-data)
+
+        const formData = new URLSearchParams();
         formData.append('username', email);
         formData.append('password', password);
 
-        const res = await api.post('/auth/login', formData);
-        localStorage.setItem('token', res.data.access_token);
+        const respuesta = await api.post('/auth/login', formData, {
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+
+        // 2. Guardar el token y actualizar estado del usuario
+        const { access_token } = respuesta.data;
+        localStorage.setItem('token', access_token);
 
         // Obtenemos los datos del usuario recién logueado
         const userRes = await api.get('/auth/me');

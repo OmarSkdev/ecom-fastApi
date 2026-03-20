@@ -119,11 +119,12 @@ def registrar_usuario(usuario_in: CrearUsuario, db: Session = Depends(get_sessio
     nuevo_usuario = User(
         email=usuario_in.email,
         full_name=usuario_in.full_name,
-        hashed_password=get_password_hash(usuario_in.password),
+        hashed_password=security.get_password_hash(usuario_in.password),
         is_admin=False # <--- ¡SEGURIDAD! Forzamos que no sea admin
     )
     db.add(nuevo_usuario)
     db.commit()
+    db.refresh(nuevo_usuario) # Para obtener el ID generado
     return {"mensaje": "Usuario creado"}
 
 
