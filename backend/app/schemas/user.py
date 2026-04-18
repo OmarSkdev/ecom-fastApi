@@ -19,3 +19,11 @@ class UserOut(BaseModel):
 
     class Config:
         from_attributes = True
+
+# --- ESQUEMAS PARA RECUPERACIÓN ---
+class SolicitudRecuperacion(BaseModel):
+    email: EmailStr
+
+class ResetPassword(BaseModel):
+    token: str
+    new_password: str = Field(..., min_length=8)

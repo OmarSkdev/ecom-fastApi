@@ -100,6 +100,9 @@ const Login = () => {
                 <p className="mt-6 text-center text-gray-600 italic text-sm">
                     ¿NO tienes cuenta? <Link title="ir a Registro" to="/register" className="text-blue-600 font-bold hover:underline">Registrate Aquí</Link>
                 </p>
+                <Link title="ir a Olvidar Contraseña" to="/olvidar-password" className="text-xs text-blue-600 hover:underline block text-center">
+                        ¿Olvidaste tu contraseña?
+                </Link>
             </form>
             </div>            
         </div>

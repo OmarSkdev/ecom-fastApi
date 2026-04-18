@@ -7,10 +7,12 @@ from app.core.config import settings
 # Configuramos el algoritmo de encriptación para contraseñas
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-def crear_acceso_token(subject: Union[str, Any]) -> str:
+def crear_acceso_token(subject: Union[str, Any], expires_delta: timedelta = None) -> str:
     """Genera un token JWT firmado."""
-    expira = datetime.now(timezone.utc) + timedelta(
-        minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+    if expires_delta:
+        expira = datetime.now(timezone.utc) + expires_delta
+    else:
+        expira = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
 
     to_encode = {"exp": int(expira.timestamp()), "sub": str(subject)}
     encoded_jwt = jwt.encode(

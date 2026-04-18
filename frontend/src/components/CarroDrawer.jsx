@@ -44,7 +44,22 @@ const CarroDrawer = ({ isOpen, onClose }) => {
                         ) : (
                             carro.map((item) => (
                                 <div key={item.id} className="flex py-4 border-b border-gray-100">
-                                    <img src={item.image_url} alt={item.name} className="h-16 w-16 object-cover rounded" />
+                                    {/* IMAGEN: Agregué la URL base por si acaso y clases para que sea miniatura */}
+                                    {/* IMAGEN: Ahora con respaldo local para evitar ERR_NAME_NOT_RESOLVED */}
+                                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-slate-100 flex items-center justify-center">
+                                        {item.image_url ? (
+                                        <img 
+                                            src={item.image_url.startsWith('http') ? item.image_url : `http://localhost:8000${item.image_url}`}
+                                            alt={item.name} 
+                                            className="h-16 w-16 object-cover rounded"
+                                        />
+                                        ) : null}
+                                        {/* Este span se muestra si la imagen es null o si falla el GET del servidor */}
+                                        <span className={`${item.image_url ? 'hidden' : 'block'} text-[10px] text-gray-400 font-bold text-center px-1`}>
+                                            Sin Foto
+                                        </span>
+                                        </div>
+                                        
                                     <div className="ml-4 flex-1">
                                         <h3 className="text-sm font-bold">{item.name}</h3>
                                         <p className="text-gray-500 text-xs">Cant: {item.quantity}</p>

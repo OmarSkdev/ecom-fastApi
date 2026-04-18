@@ -28,8 +28,8 @@ export const CarroProvider = ({ children }) => {
         });
     };
 
-    const eliminarCarro = () => (productoId) => {
-        setCarro((prevCarro) => prevCarro.filter((item) => item.id !== productoId))
+    const eliminarCarro = (productoId) => {
+        setCarro((prevCarro) => prevCarro.filter((item) => item.id !== productoId));
     };
 
     const limpiarCarro = () => setCarro([]);

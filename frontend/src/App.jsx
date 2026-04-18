@@ -3,6 +3,8 @@ import { useAuth } from './context/AuthContext';
 
 import Login from './pages/Login';
 import Register from './pages/Register';
+import OlvidarPw from './pages/OlvidarPw';
+import ResetPassword from './pages/ResetPassword';
 
 import { usoCarro } from './context/CartContext';
 import { useState } from 'react';
@@ -81,6 +83,10 @@ function App() {
           <Routes>
             <Route path='/login' element={<Login />} />
             <Route path='/register' element={<Register />} />
+            <Route path='/olvidar-password' element={<OlvidarPw />} />
+            <Route path='/reset-password' element={<ResetPassword />} />
+
+            
             {/* Si no está logueado y trata de entrar a cualquier otra cosa, al login po wn */}
             <Route path="*" element={<Navigate to="/login" />} />            
           </Routes>
