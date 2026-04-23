@@ -3,7 +3,7 @@ import api from "../api/axios";
 
 const CarroDrawer = ({ isOpen, onClose }) => {
 
-    const { carro, eliminarCarro, totalCarro, limpiarCarro } = usoCarro();
+    const { carro, eliminarCarro, totalCarro, limpiarCarro, actualizarCantidad } = usoCarro();
 
     if (!isOpen) return null;
 
@@ -23,6 +23,8 @@ const CarroDrawer = ({ isOpen, onClose }) => {
             alert("No se pudo completar la compra. Inténtalo de nuevo.");
         }
     }
+
+
 
     return (
         <div className="fixed inset-0 z-50 overflow-hidden">
@@ -65,11 +67,27 @@ const CarroDrawer = ({ isOpen, onClose }) => {
                                         <p className="text-gray-500 text-xs">Cant: {item.quantity}</p>
                                         <p className="text-blue-600 font-bold">${(item.price * item.quantity).toLocaleString()}</p>
                                     </div>
+                                    {/* Botón para restar el producto en 1️⃣ */}
+                                    <button
+                                        onClick={() => actualizarCantidad(item.id, "disminuir")}
+                                        className="text-gray-500 text-sm hover:underline mr-2"
+                                    >
+                                        Restar
+                                    </button>
+                                        {/* Botón para sumar el producto en 1️⃣ */}
+                                    <button
+                                        onClick={() => actualizarCantidad(item.id, "aumentar")}
+                                        className="text-green-500 text-sm hover:underline mr-2"
+                                    >
+                                        Sumar
+                                    </button>
+
+                                    {/* Botón para eliminar el producto completamente */}
                                     <button
                                         onClick={() => eliminarCarro(item.id)}
                                         className="text-red-500 text-sm hover:underline"
                                     >
-                                            Quitar
+                                        Quitar
                                     </button>
                                 </div>
                             ))

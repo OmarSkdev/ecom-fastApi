@@ -14,6 +14,19 @@ export const CarroProvider = ({ children }) => {
         localStorage.setItem("carro", JSON.stringify(carro));
     }, [carro]);
 
+    // 1. FUNCIÓN PARA ACTUALIZAR CANTIDAD (La que consultaste)
+    const actualizarCantidad = (productoId, accion) => {
+        setCarro((prevItems) => 
+            prevItems.map((item) => {
+                if (item.id === productoId) {
+                    const nuevaCantidad = accion === "aumentar" ? item.quantity + 1 : item.quantity - 1;
+                    return { ...item, quantity: Math.max(nuevaCantidad, 1) }; // Evitar cantidad < 1
+                }
+                return item;
+            })
+        );
+    };
+
     const agregarCarro = (producto) => {
         setCarro((prevCarro) => {
             const existeItem = prevCarro.find((item) => item.id === producto.id);
@@ -39,7 +52,15 @@ export const CarroProvider = ({ children }) => {
     const totalCarro = carro.reduce((total, item) => total + item.quantity * item.price, 0);
 
     return (
-        <ContextoCarro.Provider value={{ carro, agregarCarro, eliminarCarro, limpiarCarro, conteoCarro, totalCarro }}>
+        <ContextoCarro.Provider value={{ 
+            carro, 
+            agregarCarro, 
+            actualizarCantidad,
+            eliminarCarro, 
+            limpiarCarro, 
+            conteoCarro, 
+            totalCarro 
+        }}>
             {children}
         </ContextoCarro.Provider>
     );

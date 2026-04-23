@@ -5,6 +5,7 @@ from app.database import get_session
 from app.models.user import User
 from app.models.orden import Orden, OrdenItem
 from app.api.v1.endpoints.auth import leer_usuario_actual
+from app.models.product import Product
 
 router = APIRouter()
 
@@ -25,6 +26,20 @@ def finalizar_compra(
 
     # 3. Guardar el detalle de cada producto
     for item in items_carrito:
+
+        # Buscamos el producto en la DB por su ID
+        producto = db.get(Product, item['id'])
+        if not producto:
+            raise HTTPException(status_code=404, detail=f"Producto {item['id']} no encontrado")
+
+        # Verificamos si hay stock suficiente
+        if producto.stock < item['cantidad']:
+            raise HTTPException(status_code=400, detail=f"Stock insuficiente para {producto.name}")
+        
+        # ✅ LA CLAVE: Restamos solo la cantidad comprada
+        producto.stock -= item['cantidad']
+        db.add(producto) # Marcamos el producto para actualizar
+
         detalle = OrdenItem(
             orden_id=nueva_orden.id,
             producto_id=item['id'],
