@@ -16,6 +16,7 @@ import Navbar from './components/Navbar';
 import MisPedidos from './components/MisPedidos';
 import FormularioProducto from './components/FormularioProducto';
 import TablaGestionProductos from './components/TablaGestionProductos';
+import PerfilUsuario from './components/PerfilUsuario';
 
 import { Toaster } from 'sonner';
 
@@ -47,6 +48,7 @@ function App() {
               {/* Validación visual: solo el admin ve el formulario */}            
               <Routes>
                 <Route path="/" element={<ProductList onProductsLoad={setProductos} />} />
+                <Route path="/perfil" element={<PerfilUsuario />} />
                 {/* 2. EN /admin/productos SE VE EL FORMULARIO */}
                 {usuario?.is_admin && (
                   <Route 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { usoCarro } from '../context/CartContext';
-import { LogOut, Package, ShoppingCart } from 'lucide-react';
+import { LogOut, Package, ShoppingCart, User } from 'lucide-react';
 
 const Navbar = ({ onOpenCart }) => {
   const { usuario, logout } = useAuth();
@@ -48,26 +48,29 @@ const Navbar = ({ onOpenCart }) => {
             </span>
           )}
         </div>
-      </div>
 
-      <div className='flex items-center gap-4 border-l pl-4'>
-        <div className="flex flex-col items-end">
-            <span className={`text-[10px] uppercase font-bold ${usuario?.is_admin ? 'text-purple-600' : 'text-gray-400'}`}>
-                {usuario?.is_admin ? 'Administrador' : 'Cliente'}
-            </span>
-            <span className="text-gray-800 text-sm font-semibold">
-                {usuario?.full_name || "Invitado"}
-            </span>
+          {/* Enlace a Perfil: Nombre y Avatar */}
+        <div className="flex items-center gap-4 border-l pl-4">
+          <Link to="/perfil" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+              <div className="hidden md:flex flex-col items-end">
+                  <span className={`text-[10px] uppercase font-bold ${usuario?.is_admin ? 'text-purple-600' : 'text-gray-400'}`}>
+                      {usuario?.is_admin ? 'Administrador' : 'Cliente'}
+                  </span>
+                  <span className="text-gray-800 text-sm font-semibold leading-none">
+                      {usuario?.full_name}
+                  </span>
+              </div>
+              <div className="size-9 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                <User className="size-5" />
+              </div>
+            </Link>
+            
+            <button onClick={logout} className="p-2 text-red-500 hover:bg-red-50 rounded-full transition-colors">
+              <LogOut className="size-5" />
+            </button>
         </div>
-        
-        <button 
-          onClick={logout} 
-          className="p-2 text-red-500 hover:bg-red-50 rounded-full transition-colors"
-          title="Cerrar Sesión"
-        >
-          <LogOut className="size-5" />
-        </button>
-      </div>
+       </div>  
+    
       </div>
     </nav>
   );

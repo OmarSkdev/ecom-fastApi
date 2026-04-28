@@ -14,6 +14,9 @@ class Product(SQLModel, table=True):
 
     # En Chile el CLP se maneja sin decimales (ej: 19990)
     price: int = Field(nullable=False)
+
+    # Nuevo: Precio original para mostrar descuentos
+    original_price: Optional[int] = Field(default=None)
     
     # Inventario y Categoría
     stock: int = Field(default=0)

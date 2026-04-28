@@ -4,6 +4,7 @@ from app.core.config import settings
 # MODELOS
 from app.models.product import Product
 from app.models.user import User
+
 from app.models.location import Comuna, Region
 from app.models.orden import Orden, OrdenItem
 

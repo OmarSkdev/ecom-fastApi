@@ -1,5 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
+from app.models.user import Region
 
 # Lo que pedimos en el formulario de registro
 class CrearUsuario(BaseModel):
@@ -11,10 +12,12 @@ class CrearUsuario(BaseModel):
 # Lo que mostramos públicamente
 class UserOut(BaseModel):
     id: int
-    email: EmailStr
     full_name: str
-    rut: Optional[str]
-    is_active: bool
+    email: EmailStr
+    fono: Optional[str] = None
+    region: Optional[Region] = None
+    comuna: Optional[str] = None
+    direccion: Optional[str] = None    
     is_admin: bool
 
     class Config:
@@ -27,3 +30,12 @@ class SolicitudRecuperacion(BaseModel):
 class ResetPassword(BaseModel):
     token: str
     new_password: str = Field(..., min_length=8)
+
+class ActualizarUsuario(BaseModel):
+    full_name: Optional[str] = None
+    fono: Optional[str] = None
+    region: Optional[Region] = None
+    comuna: Optional[str] = None
+    direccion: Optional[str] = None
+    # Podríamos permitir cambiar la contraseña aquí también
+    password: Optional[str] = None
